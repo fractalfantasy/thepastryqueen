@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,244,234,.9);backdrop
 .heropic img{border-radius:200px 200px var(--radius) var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(58,31,51,.45)}
 .stamp{position:absolute;left:-26px;bottom:34px;width:132px;height:132px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.1;transform:rotate(-10deg);box-shadow:0 10px 24px -10px rgba(58,31,51,.5)}
 .stamp small{display:block;font:700 .64rem var(--body);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.heropic{max-width:440px}.stamp{left:8px}}
+
 
 .strip{background:var(--plum);color:var(--cream);margin-top:44px}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;padding:16px 24px;font-weight:500;font-size:.95rem}
@@ -151,6 +151,68 @@ aside.on{transform:none}
 .empty{color:var(--plum-soft);text-align:center;padding:40px 0}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--plum);color:var(--cream);padding:.8em 1.3em;border-radius:999px;font-weight:500;z-index:70;transition:transform .25s}
 .toast.on{transform:translate(-50%,0)}
+@media(max-width:860px){
+  .hero{padding-top:34px}
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero p{margin:16px 0 22px}
+  .heropic img{aspect-ratio:16/10;border-radius:28px}
+  .stamp{left:auto;right:14px;bottom:-22px;width:104px;height:104px;font-size:.82rem}
+  .stamp small{font-size:.54rem}
+  section{padding:56px 0}
+  .strip{margin-top:48px}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .wrap{padding:0 18px}
+  .nav{height:60px}
+  .logo{font-size:1.1rem}.logo svg{width:28px;height:28px}
+  .cta .btn{flex:1;justify-content:center}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .info{padding:12px}.info h3{font-size:1.05rem}.info p{font-size:.84rem}
+  .buy{flex-direction:column;align-items:stretch;gap:8px}.add{justify-content:center}
+  .price{font-size:1.2rem}
+  .tag{font-size:.6rem}
+  .head{margin-bottom:24px}
+}
+@media print{
+  @page{size:Letter;margin:.5in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:11pt}
+  header{position:static;background:none;border:0;backdrop-filter:none}
+  .nav{height:auto;padding-bottom:10px}
+  .links,.cta,.filters,.add,form,.scrim,aside,.toast,.info details,.stamp{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:6px 0 0}
+  .hero .wrap{grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+  .hero h1{font-size:40pt}
+  .hero p{font-size:12pt;margin:12px 0 0}
+  .heropic img{aspect-ratio:4/3;border-radius:18px;box-shadow:none}
+  .strip{margin-top:18px}.strip .wrap{padding:8px 12px;font-size:9.5pt;gap:4px 20px}
+  section{padding:22px 0 0}
+  h2{font-size:22pt}
+  .head{margin-bottom:12px}.head p{font-size:10pt}
+  .grid{grid-template-columns:repeat(4,1fr);gap:10px}
+  .card{break-inside:avoid;box-shadow:none;transform:none;border-radius:12px}
+  .pic{aspect-ratio:4/3;font-size:1.8rem}
+  .info{padding:8px 10px 10px;gap:2px}.info h3{font-size:11.5pt}.info p{font-size:8.5pt;line-height:1.35}
+  .buy{margin-top:4px}.price{font-size:12pt}.price small{font-size:7.5pt}
+  .tags{left:6px;top:6px;gap:3px}.tag{font-size:6pt}
+  .delivery{background:none}
+  .steps{grid-template-columns:repeat(4,1fr);gap:10px}
+  .step{padding:10px;border:1px solid var(--line);border-radius:12px;break-inside:avoid}
+  .step b{font-size:18pt}.step h3{font-size:11pt;margin:4px 0 2px}.step p{font-size:8.5pt}
+  .wholesale{background:none;color:var(--plum);break-inside:avoid}
+  .wholesale .wrap{grid-template-columns:1fr}
+  .wholesale .eyebrow{color:var(--guava-deep)}.wholesale p{color:var(--plum-soft)}
+  .wholesale ul{grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:10px;font-size:10pt}
+  .wholesale li::before{color:var(--guava-deep)}
+  .about{break-inside:avoid}
+  .about .wrap{grid-template-columns:.5fr 1.5fr;gap:22px}
+  .about img{aspect-ratio:1}.duo{display:none}
+  #faq{display:none}
+  footer{padding:14px 0 0;margin-top:18px;background:none;font-size:10pt}
+  a{text-decoration:none}
+}
 </style>
 </head>
 <body>
