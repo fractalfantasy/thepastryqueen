@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pastry Queen | Gluten-free & keto baking, Calgary</title>
+<meta name="description" content="Small-batch gluten-free, keto-friendly and lactose-free baking in Calgary. Order online for pickup or Calgary delivery. Wholesale supply for grocers and cafés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4EA; --paper:#FFFDF9; --plum:#3A1F33; --plum-soft:#6B4A61;
+  --guava:#E4577A; --guava-deep:#C23B5F; --butter:#F3C969; --sage:#7C9A7E; --sage-pale:#E4ECDF;
+  --line:#EADFCF; --radius:22px;
+  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--plum);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--guava-deep)}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:0;cursor:pointer;font:700 1rem var(--body);padding:.9em 1.5em;border-radius:999px;background:var(--plum);color:var(--cream);text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--guava-deep)}
+.btn.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+.btn.ghost:hover{background:var(--plum);color:var(--cream)}
+.btn.pink{background:var(--guava)}
+.btn.pink:hover{background:var(--plum)}
+
+/* nav */
+header{position:sticky;top:0;z-index:40;background:rgba(251,244,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:.55em;font-family:var(--display);font-weight:700;font-size:1.35rem;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:.96rem}
+.links a:hover{color:var(--guava-deep)}
+.cartbtn{position:relative;padding:.62em 1.15em;font-size:.95rem}
+.count{background:var(--butter);color:var(--plum);border-radius:999px;min-width:1.5em;height:1.5em;display:inline-grid;place-items:center;font-size:.8rem;padding:0 .35em}
+@media(max-width:820px){.links a:not(.keep){display:none}}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,7vw,5.4rem)}
+.hero h1 em{font-style:italic;color:var(--guava-deep);font-weight:500}
+.hero p{font-size:1.16rem;max-width:33em;color:var(--plum-soft);margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.heropic{position:relative}
+.heropic img{border-radius:200px 200px var(--radius) var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(58,31,51,.45)}
+.stamp{position:absolute;left:-26px;bottom:34px;width:132px;height:132px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.1;transform:rotate(-10deg);box-shadow:0 10px 24px -10px rgba(58,31,51,.5)}
+.stamp small{display:block;font:700 .64rem var(--body);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.heropic{max-width:440px}.stamp{left:8px}}
+
+.strip{background:var(--plum);color:var(--cream);margin-top:44px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;padding:16px 24px;font-weight:500;font-size:.95rem}
+.strip span::before{content:"✦";color:var(--butter);margin-right:.6em}
+
+section{padding:84px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+.head p{max-width:30em;margin:0;color:var(--plum-soft)}
+
+/* shop */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1.5px solid var(--plum);background:transparent;color:var(--plum);border-radius:999px;padding:.4em 1em;font:500 .9rem var(--body);cursor:pointer}
+.chip.on{background:var(--plum);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(58,31,51,.45)}
+.pic{aspect-ratio:1;background:linear-gradient(135deg,var(--sage-pale),#F7DCE3);position:relative;display:grid;place-items:center;font-family:var(--display);font-size:3.2rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tags{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.tag{background:var(--paper);border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:.3em .7em;text-transform:uppercase}
+.tag.k{background:var(--sage);color:#fff}
+.info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-size:1.32rem}
+.info p{margin:0;font-size:.93rem;color:var(--plum-soft);flex:1}
+.info details{font-size:.82rem;color:var(--plum-soft)}
+.info summary{cursor:pointer;font-weight:700}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-family:var(--display);font-size:1.45rem;font-weight:700}
+.price small{font:500 .78rem var(--body);color:var(--plum-soft);display:block}
+.add{padding:.62em 1.1em;font-size:.92rem}
+
+/* delivery */
+.delivery{background:var(--sage-pale)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.step{background:var(--paper);border-radius:var(--radius);padding:26px}
+.step b{font-family:var(--display);font-size:2.4rem;color:var(--guava-deep);display:block;line-height:1}
+.step h3{font-size:1.3rem;margin:10px 0 6px}
+.step p{margin:0;color:var(--plum-soft);font-size:.96rem}
+
+/* wholesale */
+.wholesale{background:var(--plum);color:var(--cream)}
+.wholesale .eyebrow{color:var(--butter)}
+.wholesale .wrap{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+.wholesale p{color:#E6D7E0}
+.wholesale ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.wholesale li{padding-left:1.7em;position:relative}
+.wholesale li::before{content:"✦";position:absolute;left:0;color:var(--butter)}
+form.panel{background:var(--paper);color:var(--plum);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
+form h3{font-size:1.5rem}
+label{display:grid;gap:5px;font-size:.84rem;font-weight:700}
+input,select,textarea{font:400 1rem var(--body);padding:.72em .85em;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--plum);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--guava);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.wholesale .wrap{grid-template-columns:1fr}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+.about img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{color:var(--plum-soft)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.duo img{aspect-ratio:4/3}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+.faq{max-width:780px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-family:var(--display);font-size:1.25rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--guava-deep)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--plum-soft)}
+
+footer{background:var(--paper);border-top:1px solid var(--line);padding:46px 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer a{text-decoration:none;font-weight:500}
+footer a:hover{color:var(--guava-deep)}
+
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(58,31,51,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:60;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-20px 0 50px -30px rgba(58,31,51,.6)}
+aside.on{transform:none}
+.ahead{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.ahead h3{font-size:1.6rem}
+.x{background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--plum);line-height:1}
+.abody{padding:18px 24px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.row b{font-weight:700}
+.qty{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--plum);background:none;cursor:pointer;font-weight:700;color:var(--plum)}
+.meter{background:var(--sage-pale);border-radius:14px;padding:12px 14px;font-size:.9rem}
+.bar{height:8px;background:#fff;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sage);width:0;transition:width .25s}
+.tot{display:flex;justify-content:space-between;font-family:var(--display);font-size:1.4rem;font-weight:700}
+.note{font-size:.82rem;color:var(--plum-soft);margin:0}
+.empty{color:var(--plum-soft);text-align:center;padding:40px 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--plum);color:var(--cream);padding:.8em 1.3em;border-radius:999px;font-weight:500;z-index:70;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="The Pastry Queen home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E4577A"/><path d="M9 26l-2-12 7 5 6-9 6 9 7-5-2 12z" fill="#FBF4EA"/><rect x="9" y="27.5" width="22" height="3" rx="1.5" fill="#F3C969"/></svg>
+      The Pastry Queen
+    </a>
+    <nav class="links">
+      <a href="#shop">Shop</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn cartbtn keep" id="openCart" type="button">Basket <span class="count" id="count">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Calgary · Baked to order</div>
+      <h1>Treats that love you <em>back.</em></h1>
+      <p>Gluten-free, keto-friendly and lactose-free baking with Colombian roots. Made in small batches in Calgary, for people who want dessert without the trade-offs.</p>
+      <div class="cta">
+        <a class="btn pink" href="#shop">Shop the bakes</a>
+        <a class="btn ghost" href="#wholesale">Wholesale enquiries</a>
+      </div>
+    </div>
+    <div class="heropic">
+      <img src="img/hero.jpg" alt="Golden Colombian cheese bread on a wooden board">
+      <div class="stamp"><span>100%<br>gluten-free<small>every bake</small></span></div>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap">
+    <span>Gluten-free kitchen recipes</span><span>Keto-friendly options</span><span>Lactose-free options</span><span id="stripDelivery">Free Calgary delivery over $60</span>
+  </div></div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">The shop</div><h2>Fresh from the oven</h2></div>
+      <p>Everything is baked for your order. Add what you like to the basket, then choose pickup or Calgary delivery.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="delivery" id="delivery">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Getting it to you</div><h2>Pickup &amp; Calgary delivery</h2></div>
+      <p>Big order for the office, a party or the freezer? We bring it to your door anywhere in Calgary.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Fill your basket</h3><p>Mix and match boxes. There's no minimum for pickup.</p></div>
+      <div class="step"><b>2</b><h3 id="deliveryRule">Spend $60, we deliver</h3><p>Orders over the minimum get free delivery within Calgary city limits. Smaller orders are pickup or market collection.</p></div>
+      <div class="step"><b>3</b><h3>Baked fresh</h3><p>Please give us two days' notice. We confirm your day and time by email or text before we bake.</p></div>
+      <div class="step"><b>4</b><h3>Pay on confirmation</h3><p>No payment is taken on this site. We send an e-transfer request once your order is confirmed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wholesale" id="wholesale">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Wholesale &amp; retail supply</div>
+      <h2>Stock The Pastry Queen on your shelves</h2>
+      <p style="margin-top:18px">We supply supermarkets, independent grocers, health-food stores, cafés and gyms across Calgary with packaged gluten-free and keto baking your customers will come back for.</p>
+      <ul>
+        <li>Wholesale pricing on case quantities, with standing weekly or fortnightly orders</li>
+        <li>Retail-ready packaging with ingredient and allergen labelling</li>
+        <li>Scheduled delivery to your store or receiving dock</li>
+        <li>Sampling days and in-store demos to launch the line</li>
+        <li>Catering trays for offices, weddings and events</li>
+      </ul>
+    </div>
+    <form class="panel" id="wsForm">
+      <h3>Request a wholesale sheet</h3>
+      <div class="two">
+        <label>Your name<input name="name" required></label>
+        <label>Business<input name="business" required></label>
+      </div>
+      <div class="two">
+        <label>Email<input name="email" type="email" required></label>
+        <label>Phone<input name="phone" type="tel"></label>
+      </div>
+      <label>Type of business
+        <select name="type"><option>Supermarket / grocer</option><option>Health-food store</option><option>Café / restaurant</option><option>Gym / studio</option><option>Catering / events</option><option>Other</option></select>
+      </label>
+      <label>What are you looking for?<textarea name="message" rows="3" placeholder="Products, volumes, how often"></textarea></label>
+      <button class="btn pink" type="submit">Send enquiry</button>
+      <p class="note">Opens an email to us with your details filled in.</p>
+    </form>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="img/baker.jpg" alt="Diana, founder of The Pastry Queen, at work in the kitchen">
+    <div>
+      <div class="eyebrow">The baker</div>
+      <h2>Colombian heart, Calgary kitchen</h2>
+      <p style="margin-top:18px">The Pastry Queen is Diana Garcia. She started baking this way because she loved pastry and gluten didn't love her. So she rebuilt her favourites from the flour up: almond and cassava in place of wheat, natural sweeteners in place of sugar, and nothing that tastes like a compromise.</p>
+      <p>You'll find her at farmers' markets and festivals around the city, usually with a tray of warm pan de bono, the Colombian cheese bread that started it all.</p>
+      <div class="duo">
+        <img src="img/market.jpg" alt="The Pastry Queen stall at a Calgary market" style="border-radius:var(--radius);object-fit:cover">
+        <img src="img/packaged.jpg" alt="Packaged cheese bread ready for sale" style="border-radius:var(--radius);object-fit:cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap faq">
+    <div class="eyebrow" style="text-align:center">Good to know</div>
+    <h2 style="text-align:center;margin-bottom:26px">Questions, answered</h2>
+    <details><summary>Is everything gluten-free?</summary><p>Yes. Every recipe is made without gluten. Keto-friendly and lactose-free bakes are labelled on each product.</p></details>
+    <details><summary>Where do you deliver?</summary><p id="faqDelivery">Anywhere within Calgary city limits, free on orders over $60. Under that, choose pickup or collect from us at a market.</p></details>
+    <details><summary>How far ahead should I order?</summary><p>Two days for the regular menu. For events, custom cakes and large trays, a week or more is best.</p></details>
+    <details><summary>Do you cater for allergies?</summary><p>Tell us what you need in the order notes and we'll confirm what's possible before baking. Many recipes use almond flour, eggs and dairy.</p></details>
+    <details><summary>Can my store carry your products?</summary><p>We'd love that. Use the wholesale form above and we'll send pricing and case sizes.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo" style="margin-bottom:8px">The Pastry Queen</div>Gluten-free · Keto-friendly · Lactose-free<br>Calgary, Alberta</div>
+    <div><b>Order &amp; enquiries</b><br><a id="mailLink" href="#"></a><br><a id="telLink" href="#"></a></div>
+    <div><b>Follow</b><br><a href="https://www.instagram.com/pastryqueenyyc/" target="_blank" rel="noopener">Instagram @pastryqueenyyc</a></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="cart" aria-label="Basket">
+  <div class="ahead"><h3>Your basket</h3><button class="x" id="closeCart" aria-label="Close basket">×</button></div>
+  <div class="abody" id="cartBody"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---- Settings: change these in one place ---- */
+const SHOP = {
+  email: "pastryqueenyyc@gmail.com",   // swap for the new domain address once it exists
+  phone: "587 583 4814",
+  deliveryMin: 60,                     // free Calgary delivery at or above this subtotal (CAD)
+};
+const PRODUCTS = [
+  {id:"pandebono", name:"Pan de Bono", unit:"Pack of 6", price:15, img:"pandebono.jpg", tags:["Gluten-free"], cat:"Savoury",
+   desc:"Colombian cheese bread. Crisp shell, soft cheesy middle. Classic or guava-filled.",
+   ing:"Cassava flour, corn flour, cheese, butter, eggs, sugar, baking powder, salt"},
+  {id:"ddl", name:"Dulce de Leche Brownie", unit:"Box of 4", price:20, img:"ddl-brownie.jpg", tags:["Gluten-free"], cat:"Brownies",
+   desc:"Dense cocoa brownie with a ribbon of caramel through the middle.",
+   ing:"Almond flour, cocoa, erythritol & monk fruit, coconut milk, coconut oil, eggs, dulce de leche, vanilla, baking powder, salt"},
+  {id:"keto", name:"Keto Brownie", unit:"Box of 4", price:24, img:"keto-brownie.jpg", tags:["Gluten-free","Keto"], cat:"Brownies",
+   desc:"All the fudge, none of the sugar. The one the gym crowd keeps reordering.",
+   ing:"Almond flour, eggs, erythritol, organic cocoa, coconut milk, coconut oil, vanilla"},
+  {id:"lemon", name:"Lemon Brownie", unit:"Box of 4", price:24.99, img:"lemon.jpg", tags:["Gluten-free","Keto"], cat:"Brownies",
+   desc:"Bright, soft and zesty with a tangy glaze. Sunshine in a square.",
+   ing:"Almond flour, erythritol & monk fruit, lemon, coconut oil, lactose-free sour cream, eggs, vanilla, baking soda, salt"},
+  {id:"muffins", name:"Muffins", unit:"Pack of 3", price:16, img:"muffins.jpg", tags:["Gluten-free","Keto"], cat:"Breakfast",
+   desc:"Tall almond-flour muffins with cinnamon and walnuts.",
+   ing:"Almond flour, eggs, erythritol & monk fruit, coconut oil, vanilla, cinnamon, walnuts"},
+  {id:"waffles", name:"Waffles", unit:"6 pieces", price:15, emoji:"🧇", tags:["Gluten-free","Keto"], cat:"Breakfast",
+   desc:"Freezer-friendly low-carb waffles. Toast and go.",
+   ing:"Almond flour, eggs, vanilla, low-carb sweetener, salt"},
+  {id:"cookies", name:"Assorted Cookies", unit:"Bag", price:10, img:"cookies.jpg", tags:["Gluten-free"], cat:"Cookies",
+   desc:"Soft peanut butter cookies with crackled tops.",
+   ing:"Peanut butter, sugar, eggs, vanilla"},
+  {id:"ginger", name:"Ginger Cookies", unit:"Box of 3", price:10, emoji:"🍪", tags:["Gluten-free"], cat:"Cookies",
+   desc:"Chewy, warmly spiced, with a little snap at the edge.",
+   ing:"Gluten-free flour, butter, eggs, molasses, ginger, cinnamon, nutmeg, vanilla, baking soda, salt"},
+  {id:"madeleines", name:"Madeleines", unit:"Bag", price:7, emoji:"🐚", tags:["Gluten-free"], cat:"Cookies",
+   desc:"Little shell cakes with honey and citrus zest.",
+   ing:"Gluten-free flour, butter, eggs, brown sugar, honey, sugar, citrus zest, vanilla, baking powder, salt"},
+  {id:"tiramisu", name:"Tiramisu", unit:"Tray of 9", price:48, img:"tiramisu.jpg", tags:["Gluten-free","Keto"], cat:"Cakes",
+   desc:"Coffee-soaked almond ladyfingers under mascarpone cream. A tray for the table.",
+   ing:"Almond flour ladyfingers, mascarpone, coffee, erythritol, cocoa, rum extract, vanilla"},
+  {id:"passion", name:"Passion Fruit Cake", unit:"Made to order", price:null, img:"passionfruit.jpg", tags:["Gluten-free"], cat:"Cakes",
+   desc:"Tender cake under a glossy passion fruit glaze.", ing:"Ask us for the full list"},
+  {id:"lulo", name:"Lulo Cheesecake", unit:"Made to order", price:null, img:"cheesecake.jpg", tags:["Gluten-free","Lactose-free"], cat:"Cakes",
+   desc:"A Colombian citrus-like fruit on a no-sugar cheesecake. Hard to find anywhere else in the city.", ing:"Ask us for the full list"},
+];
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toFixed(2);
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("pq-cart") || "{}"); } catch (e) {}
+let filter = "All";
+
+function renderFilters(){
+  const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+  $("#filters").innerHTML = cats.map(c => `<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  $("#grid").innerHTML = PRODUCTS.filter(p => filter==="All" || p.cat===filter).map(p => `
+    <article class="card">
+      <div class="pic">${p.img ? `<img src="img/${p.img}" alt="${p.name}" loading="lazy">` : (p.emoji||"")}
+        <div class="tags">${p.tags.map(t => `<span class="tag ${t==="Keto"?"k":""}">${t}</span>`).join("")}</div></div>
+      <div class="info">
+        <h3>${p.name}</h3><p>${p.desc}</p>
+        <details><summary>Ingredients</summary>${p.ing}</details>
+        <div class="buy">
+          <div class="price">${p.price==null ? "By request" : money(p.price)}<small>${p.unit}</small></div>
+          ${p.price==null ? `<a class="btn ghost add" href="mailto:${SHOP.email}?subject=${encodeURIComponent(p.name+" enquiry")}">Ask</a>`
+                          : `<button class="btn add" data-add="${p.id}">Add</button>`}
+        </div>
+      </div>
+    </article>`).join("");
+}
+function subtotal(){ return Object.entries(cart).reduce((s,[id,q]) => s + PRODUCTS.find(p=>p.id===id).price*q, 0); }
+function save(){ localStorage.setItem("pq-cart", JSON.stringify(cart)); renderCart(); }
+function renderCart(){
+  const items = Object.entries(cart).filter(([id,q]) => q>0 && PRODUCTS.find(p=>p.id===id));
+  $("#count").textContent = items.reduce((s,[,q]) => s+q, 0);
+  if(!items.length){ $("#cartBody").innerHTML = `<p class="empty">Your basket is empty.<br>Start with the pan de bono.</p>`; return; }
+  const sub = subtotal(), left = SHOP.deliveryMin - sub, ok = left <= 0;
+  $("#cartBody").innerHTML = items.map(([id,q]) => { const p = PRODUCTS.find(x=>x.id===id); return `
+    <div class="row"><div><b>${p.name}</b><br><small>${p.unit} · ${money(p.price)}</small></div>
+      <div style="text-align:right">${money(p.price*q)}<br><span class="qty"><button data-dec="${id}">–</button>${q}<button data-inc="${id}">+</button></span></div></div>`; }).join("") + `
+    <div class="meter">${ok ? "✓ You qualify for free Calgary delivery." : `Add <b>${money(left)}</b> more for free Calgary delivery.`}
+      <div class="bar"><i style="width:${Math.min(100, sub/SHOP.deliveryMin*100)}%"></i></div></div>
+    <div class="tot"><span>Subtotal</span><span>${money(sub)}</span></div>
+    <form id="orderForm" style="display:grid;gap:12px">
+      <label>How would you like it?
+        <select name="method"><option value="Pickup">Pickup</option><option value="Delivery" ${ok?"":"disabled"}>Calgary delivery${ok?" (free)":` (orders ${money(SHOP.deliveryMin)}+)`}</option></select></label>
+      <div class="two"><label>Name<input name="name" required></label><label>Phone<input name="phone" type="tel" required></label></div>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Delivery address (Calgary)<input name="address" placeholder="Leave blank for pickup"></label>
+      <label>Preferred date<input name="date" type="date"></label>
+      <label>Notes or allergies<textarea name="notes" rows="2"></textarea></label>
+      <button class="btn pink" type="submit">Send order request</button>
+      <p class="note">This opens an email with your order filled in. We confirm the day and send payment details. Nothing is charged here.</p>
+    </form>`;
+}
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
+function openCart(on){ $("#cart").classList.toggle("on",on); $("#scrim").classList.toggle("on",on); }
+function mail(subject, body){ location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if(t.dataset.c){ filter=t.dataset.c; renderFilters(); renderGrid(); }
+  if(t.dataset.add){ cart[t.dataset.add]=(cart[t.dataset.add]||0)+1; save(); toast("Added to basket"); }
+  if(t.dataset.inc){ cart[t.dataset.inc]++; save(); }
+  if(t.dataset.dec){ if(--cart[t.dataset.dec]<=0) delete cart[t.dataset.dec]; save(); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  if(e.target.id==="orderForm"){
+    if(f.method==="Delivery" && !f.address.trim()){ toast("Please add a delivery address"); return; }
+    const lines = Object.entries(cart).map(([id,q]) => { const p=PRODUCTS.find(x=>x.id===id); return `${q} x ${p.name} (${p.unit}) - ${money(p.price*q)}`; });
+    mail(`Order request from ${f.name}`, `ORDER\n${lines.join("\n")}\n\nSubtotal: ${money(subtotal())}\nMethod: ${f.method}\nAddress: ${f.address||"-"}\nPreferred date: ${f.date||"-"}\n\nName: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}\nNotes: ${f.notes||"-"}`);
+  }
+  if(e.target.id==="wsForm"){
+    mail(`Wholesale enquiry: ${f.business}`, `Name: ${f.name}\nBusiness: ${f.business}\nType: ${f.type}\nEmail: ${f.email}\nPhone: ${f.phone||"-"}\n\n${f.message||""}`);
+  }
+});
+$("#openCart").onclick = () => openCart(true);
+$("#closeCart").onclick = $("#scrim").onclick = () => openCart(false);
+
+$("#mailLink").textContent = SHOP.email; $("#mailLink").href = "mailto:"+SHOP.email;
+$("#telLink").textContent = SHOP.phone; $("#telLink").href = "tel:+1"+SHOP.phone.replace(/\D/g,"");
+$("#stripDelivery").textContent = `Free Calgary delivery over $${SHOP.deliveryMin}`;
+$("#deliveryRule").textContent = `Spend $${SHOP.deliveryMin}, we deliver`;
+$("#faqDelivery").textContent = `Anywhere within Calgary city limits, free on orders over $${SHOP.deliveryMin}. Under that, choose pickup or collect from us at a market.`;
+renderFilters(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
