@@ -433,7 +433,7 @@ if (!reduce && hasGL) {
       } catch (e) { /* not built yet or unsupported */ }
       if (!liquid) intro(logo);
       let L = null;
-      try { L = await import("./liquid.js?v=3"); } catch (e) { /* engine missing: built-in caramel shader */ }
+      try { L = await import("./liquid.js?v=4"); } catch (e) { /* engine missing: built-in caramel shader */ }
       try { showcase(L); } catch (e) { if (!L) throw e; console.error("liquid showcase failed, using built-in shader:", e); showcase(null); }
     }
     catch (e) { console.error("WebGL layer disabled:", e); document.documentElement.classList.remove("gl"); }

@@ -533,6 +533,7 @@ function mountIcing(container, opts = {}) {
     liq.render(t);
   };
   S.start();
+  if (opts.t) liq.ready.then(() => { if (alive) liq.simulate(Math.min(opts.t, 30), HOLD); });   // lab: start with the drops already running
   S.handle.liquid = liq;   // for tuning: liquid.js attachGui(handle.liquid)
   return S.handle;
 }
