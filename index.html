@@ -763,6 +763,6 @@ document.documentElement.classList.add("anim");
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
-<script type="module" src="epic.js?v=12"></script>
+<script type="module" src="epic.js?v=13"></script>
 </body>
 </html>

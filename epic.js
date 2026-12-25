@@ -419,8 +419,8 @@ const why = (k, e) => { WHY.push(k + ": " + (e && e.message || e)); console.erro
   let d = document.getElementById("glwhy");
   if (!d) { d = document.createElement("pre"); d.id = "glwhy"; d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:8px;background:#000c;color:#fff;font:11px/1.3 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto"; document.body.appendChild(d); }
   d.textContent = WHY.join("\n"); };
-if (reduce) why("off", "reduced motion is on"); else if (!hasGL) why("off", "no WebGL");
-if (!reduce && hasGL) {
+if (!hasGL) why("off", "no WebGL");
+if (hasGL) {
   const logo = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "img/logo.png"; });
   if (logo) {
     document.documentElement.classList.add("gl");
