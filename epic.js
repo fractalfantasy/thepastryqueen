@@ -445,7 +445,7 @@ if (hasGL) {
     // photo transitions fail on their own without taking the opening down
     try {
       let L = null;
-      try { L = await import("./liquid.js?v=4"); } catch (e) { why("liquid engine", e); }
+      if (new URLSearchParams(location.search).has("drops")) try { L = await import("./liquid.js?v=4"); } catch (e) { why("liquid engine", e); }
       try { showcase(L); } catch (e) { if (!L) throw e; why("liquid showcase", e); showcase(null); }
     } catch (e) { why("showcase", e); document.documentElement.classList.add("noshow"); }
     // 3D bakes in the story: each breaks open as you scroll past, or on tap
