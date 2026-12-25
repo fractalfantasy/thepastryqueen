@@ -253,7 +253,7 @@ aside.on{transform:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:var(--dim,1);touch-action:pan-y}
 .gl #intro canvas{display:block}
 .introtitle{text-align:center;font-family:var(--display);font-weight:600;font-size:clamp(2.8rem,9vw,7rem);line-height:1;margin-top:-12vh}
-.introtitle img{width:min(86vw,820px);mix-blend-mode:multiply;margin:0 auto}
+.introtitle img{width:min(86vw,820px);height:auto;mix-blend-mode:multiply;margin:0 auto}
 .gl .introtitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .introcopy{position:absolute;left:0;right:0;bottom:15%;text-align:center;padding:0 24px;z-index:2}
 .gl .introcopy{opacity:0}
@@ -266,6 +266,7 @@ aside.on{transform:none}
 
 #showcase{display:none;padding:0;background:#2a1a12;position:relative}
 .gl #showcase{display:block}
+.noshow #showcase{display:none}
 #showcase .pin{position:sticky;top:var(--navh);height:calc(100svh - var(--navh));overflow:hidden}
 #showcase canvas{position:absolute;inset:0;width:100%;height:100%}
 .showlabel{position:absolute;left:clamp(20px,6vw,90px);top:28px;color:#fff;font-family:var(--fun);font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.6)}
@@ -762,6 +763,6 @@ document.documentElement.classList.add("anim");
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
-<script type="module" src="epic.js?v=11"></script>
+<script type="module" src="epic.js?v=12"></script>
 </body>
 </html>

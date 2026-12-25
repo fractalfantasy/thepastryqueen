@@ -412,6 +412,14 @@ function showcase(L) {
   whenVisible(section, v => { visible = v; dirty = true; if (v && !raf) raf = requestAnimationFrame(frame); });
 }
 
+// ?debug prints why any WebGL piece fell back (for checking phones)
+const WHY = [];
+const why = (k, e) => { WHY.push(k + ": " + (e && e.message || e)); console.error(k, e);
+  if (!new URLSearchParams(location.search).has("debug")) return;
+  let d = document.getElementById("glwhy");
+  if (!d) { d = document.createElement("pre"); d.id = "glwhy"; d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:8px;background:#000c;color:#fff;font:11px/1.3 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto"; document.body.appendChild(d); }
+  d.textContent = WHY.join("\n"); };
+if (reduce) why("off", "reduced motion is on"); else if (!hasGL) why("off", "no WebGL");
 if (!reduce && hasGL) {
   const logo = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "img/logo.png"; });
   if (logo) {
@@ -430,13 +438,16 @@ if (!reduce && hasGL) {
         const onS = () => { const p = scrollProgress(sec); api.setScroll(p); const o = ready ? Math.max(0, 1 - p * 4) : 0; copy.style.opacity = o; cue.style.opacity = o; };
         addEventListener("scroll", onS, { passive: true }); addEventListener("resize", () => api.resize()); onS();
         liquid = true;
-      } catch (e) { /* not built yet or unsupported */ }
+      } catch (e) { why("liquid logo", e); }
       if (!liquid) intro(logo);
-      let L = null;
-      try { L = await import("./liquid.js?v=4"); } catch (e) { /* engine missing: built-in caramel shader */ }
-      try { showcase(L); } catch (e) { if (!L) throw e; console.error("liquid showcase failed, using built-in shader:", e); showcase(null); }
     }
-    catch (e) { console.error("WebGL layer disabled:", e); document.documentElement.classList.remove("gl"); }
+    catch (e) { why("intro", e); document.documentElement.classList.remove("gl"); }
+    // photo transitions fail on their own without taking the opening down
+    try {
+      let L = null;
+      try { L = await import("./liquid.js?v=4"); } catch (e) { why("liquid engine", e); }
+      try { showcase(L); } catch (e) { if (!L) throw e; why("liquid showcase", e); showcase(null); }
+    } catch (e) { why("showcase", e); document.documentElement.classList.add("noshow"); }
     // 3D bakes in the story: each breaks open as you scroll past, or on tap
     const mount3d = (id, file, fn) => {
       const host = document.getElementById(id);
@@ -452,7 +463,7 @@ if (!reduce && hasGL) {
           obj.setOpen(Math.min(1, Math.max(0, (vh * 0.78 - (r.top + r.height / 2)) / (vh * 0.5))));
         };
         addEventListener("scroll", onScroll, { passive: true }); onScroll();
-      }).catch(() => {});   // module missing or failed: the photo stays
+      }).catch(e => { host.classList.remove("live"); why(id, e); });   // module missing or failed: the photo stays
     };
     mount3d("pdb", "./pandebono3d.js", "mountPanDeBono");
     mount3d("ddl3d", "./brownie3d.js", "mountBrownie");
