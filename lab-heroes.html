@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero lab — The Pastry Queen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #F4D5E4; font-family: Poppins, system-ui, sans-serif; color: #111; }
+  #hero { position: fixed; inset: 0; overflow: hidden; }
+  #bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 6px; align-items: center;
+         background: rgba(255,255,255,.78); backdrop-filter: blur(8px); padding: 6px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  #bar button { font: inherit; border: 0; border-radius: 999px; padding: 6px 12px; background: transparent; cursor: pointer; color: #111; }
+  #bar button.on { background: #111; color: #fff; }
+  #bar input { width: 80px; accent-color: #7aa0a0; }
+  #copy { position: fixed; left: 0; right: 0; bottom: 15%; z-index: 4; text-align: center; pointer-events: none; padding: 0 20px; }
+  #copy h1 { font-family: "Playfair Display", serif; font-size: clamp(30px, 5.4vw, 68px); line-height: 1.05; margin: 0 0 10px; }
+  #copy p { margin: 0 0 18px; font-size: clamp(14px, 1.4vw, 18px); }
+  #copy span { display: inline-block; background: #111; color: #fff; border-radius: 999px; padding: 12px 26px; font-weight: 600; font-size: 14px; }
+  #err { position: fixed; left: 8px; top: 8px; z-index: 9; color: #b00020; font: 12px/1.3 monospace; white-space: pre-wrap; max-width: 90vw; }
+</style>
+</head>
+<body>
+<div id="hero"></div>
+<div id="bar"></div>
+<div id="copy" hidden>
+  <h1>Baked with love,<br>free from gluten</h1>
+  <p>Gluten-free, keto and Colombian-rooted treats from Calgary.</p>
+  <span>Order now</span>
+</div>
+<div id="err"></div>
+<script type="module">
+  // ?h=0|1|2  scene   ?scroll=0..1   ?t=seconds (pre-advance clock)   ?px=&py= (-1..1 simulated pointer)
+  // ?text=1 sample headline overlay   ?ui=0 hide the switcher   ?bg=hs-waffles photo behind the Icing hero
+  // ?engine=caramel&p=0.5 runs liquid.js directly (dulce de leche over hs-ddl.jpg -> hero.jpg)
+  // T toggles the liquid tuning panel (top left), ?gui opens it at load   ?set={json} applies params at start
+  const err = document.getElementById("err");
+  const show = (m) => { err.textContent += m + "\n"; };
+  window.addEventListener("error", (e) => show("ERROR: " + e.message));
+  window.addEventListener("unhandledrejection", (e) => show("REJECTION: " + (e.reason && e.reason.message || e.reason)));
+  const origErr = console.error;
+  console.error = (...a) => { show("console.error: " + a.join(" ").slice(0, 700)); origErr.apply(console, a); };
+
+  const q = new URLSearchParams(location.search);
+  if (q.has("w")) { const hh = document.getElementById("hero"); hh.style.right = "auto"; hh.style.left = "50%"; hh.style.transform = "translateX(-50%)"; hh.style.width = q.get("w") + "px"; }   // ?w=390 phone-width stage
+  const num = (k, d) => (q.has(k) && isFinite(parseFloat(q.get(k))) ? parseFloat(q.get(k)) : d);
+  // the liquid tuning panel: T toggles it (first press opens), ?gui opens it at load
+  let panel = null, panelBusy = false, panelSrc = null;   // panelSrc() -> [liquid instance, attachGui options]
+  const togglePanel = async () => {
+    if (panel) { panel.toggle(); return; }
+    if (panelBusy || !panelSrc) return;
+    const src = panelSrc(); if (!src || !src[0]) return;
+    panelBusy = true;
+    try { const L = await import("./liquid.js"); panel = await L.attachGui(src[0], src[1]); } finally { panelBusy = false; }
+  };
+  addEventListener("keydown", (e) => {
+    if ((e.key !== "t" && e.key !== "T") || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    const el = e.target;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName || ""))) return;
+    togglePanel();
+  });
+  const selfTest = async () => {   // ?keys=TT presses T that many times and reports; ?gui=copy clicks Copy JSON
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (const ch of q.get("keys") || "") {
+      await wait(900); window.dispatchEvent(new KeyboardEvent("keydown", { key: ch })); await wait(900);
+      show("after " + ch + ": panel " + (panel ? (panel.visible ? "visible" : "hidden") + " (display '" + panel.gui.domElement.style.display + "')" : "not attached"));
+    }
+    if (q.get("gui") === "copy" && panel) {
+      const b = [...panel.gui.domElement.querySelectorAll("button")].find((x) => /Copy JSON/.test(x.textContent)); b.click(); await wait(1200);
+      const ta = document.querySelector("textarea");
+      show('copy test: button says "' + b.textContent + '", fallback box ' + (ta ? "shown, " + ta.value.length + " chars" : "not shown"));
+    }
+  };
+  if (q.has("engine")) {
+    // liquid.js on its own:  ?engine=caramel|icing&p=0..1&t=seconds[&a=img/x.jpg&b=img/y.jpg]
+    const L = await import("./liquid.js");
+    const host = document.getElementById("hero"), bar = document.getElementById("bar");
+    const cv = document.createElement("canvas");
+    cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y";
+    host.appendChild(cv);
+    const caramel = q.get("engine") !== "icing";
+    const liq = L.createDripLiquid(cv, { tint: caramel ? L.DULCE_DE_LECHE : L.PINK_ICING, a: q.get("a") || "img/hs-ddl.jpg", b: q.get("b") || "img/hero.jpg" });
+    let p = Math.min(1, Math.max(0, num("p", 0.5)));
+    const lab = document.createElement("label"); lab.textContent = (caramel ? "dulce de leche" : "icing") + "  p ";
+    const r = Object.assign(document.createElement("input"), { type: "range", min: 0, max: 1, step: 0.002, value: p });
+    r.style.width = "40vw"; r.oninput = () => { p = +r.value; };
+    lab.appendChild(r); bar.appendChild(lab);
+    if (q.get("ui") === "0") bar.style.display = "none";
+    const fit = () => liq.resize(host.clientWidth, host.clientHeight);
+    addEventListener("resize", fit);
+    addEventListener("pointermove", (e) => liq.setPointer(e.clientX / host.clientWidth, e.clientY / host.clientHeight, true));
+    fit();
+    if (q.has("set")) { try { liq.setParams(JSON.parse(q.get("set"))); } catch (e) { show("bad ?set JSON"); } }   // ?set={"dripCount":2}
+    panelSrc = () => [liq, { title: caramel ? "Dulce de leche" : "Pink icing", storageKey: caramel ? "pq-liquid-caramel" : "pq-liquid-icing" }];
+    if (q.has("gui")) await togglePanel();
+    selfTest();
+    window.liq = liq;
+    const t0 = performance.now() / 1000 - num("t", 0);
+    const loop = () => { liq.setProgress(p); liq.render(performance.now() / 1000 - t0); requestAnimationFrame(loop); };
+    loop();
+    await new Promise(() => {});
+  }
+  const { HEROES } = await import("./heroes.js");
+  const host = document.getElementById("hero");
+  const bar = document.getElementById("bar");
+  let idx = Math.min(HEROES.length - 1, Math.max(0, Math.round(num("h", 0))));
+  let scroll = Math.min(1, Math.max(0, num("scroll", 0)));
+  let cur = null;
+  if (q.get("text") === "1") document.getElementById("copy").hidden = false;
+  if (q.get("ui") === "0") bar.style.display = "none";
+
+  function mount(i, t) {
+    if (cur) cur.dispose();
+    idx = i;
+    cur = HEROES[i].mount(host, { t, ...(q.get("bg") ? { background: "img/" + q.get("bg") + ".jpg" } : {}) });
+    cur.setScroll(scroll);
+    if (panel) { panel.destroy(); panel = null; }
+    panelSrc = () => [cur && cur.liquid, { title: "Pink icing hero", storageKey: "pq-liquid-hero" }];
+    if (q.has("gui")) togglePanel();
+    [...bar.querySelectorAll("button")].forEach((b, j) => b.classList.toggle("on", j === i));
+    q.set("h", i);
+    history.replaceState(null, "", "?" + q.toString());
+  }
+  HEROES.forEach((h, i) => {
+    const b = document.createElement("button");
+    b.textContent = h.name;
+    b.onclick = () => mount(i, 0);
+    bar.appendChild(b);
+  });
+  const lab = document.createElement("label");
+  lab.textContent = "scroll ";
+  const rng = Object.assign(document.createElement("input"), { type: "range", min: 0, max: 1, step: 0.01, value: scroll });
+  rng.oninput = () => { scroll = +rng.value; cur && cur.setScroll(scroll); };
+  lab.appendChild(rng);
+  bar.appendChild(lab);
+
+  mount(idx, num("t", 0));
+  selfTest();
+  if (q.has("px") || q.has("py")) {
+    const fire = () => window.dispatchEvent(new PointerEvent("pointermove", {
+      clientX: (num("px", 0) * 0.5 + 0.5) * innerWidth, clientY: (-num("py", 0) * 0.5 + 0.5) * innerHeight, pointerType: "mouse",
+    }));
+    fire(); setTimeout(fire, 100);
+  }
+</script>
+</body>
+</html>

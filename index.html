@@ -7,23 +7,23 @@
 <meta name="description" content="Small-batch gluten-free, keto-friendly and lactose-free baking in Calgary. Order online for pickup or Calgary delivery. Wholesale supply for grocers and cafés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..700&family=Poppins:wght@400;500;600;700&family=Chewy&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FBF4EA; --paper:#FFFDF9; --plum:#3A1F33; --plum-soft:#6B4A61;
-  --guava:#E4577A; --guava-deep:#C23B5F; --butter:#F3C969; --sage:#7C9A7E; --sage-pale:#E4ECDF;
-  --line:#EADFCF; --radius:22px;
-  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  --cream:#F4D5E4; --paper:#FFFFFF; --plum:#243F3F; --plum-soft:#4E6363;
+  --guava:#5E9494; --guava-deep:#3B7878; --butter:#F9B4D5; --sage:#98BABA; --sage-pale:#E3EFEF;
+  --line:#EBC3D7; --radius:22px; --hot:#E0619F;
+  --display:"Playfair Display",Georgia,serif; --body:"Poppins",system-ui,-apple-system,sans-serif; --fun:"Chewy","Poppins",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--plum);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--plum);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(2rem,4.6vw,3.3rem)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--guava-deep)}
+.eyebrow{font-family:var(--fun);font-size:1rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--guava-deep)}
 .btn{display:inline-flex;align-items:center;gap:.5em;border:0;cursor:pointer;font:700 1rem var(--body);padding:.9em 1.5em;border-radius:999px;background:var(--plum);color:var(--cream);text-decoration:none;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px);background:var(--guava-deep)}
 .btn.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
@@ -32,10 +32,12 @@ h2{font-size:clamp(2rem,4.6vw,3.3rem)}
 .btn.pink:hover{background:var(--plum)}
 
 /* nav */
-header{position:sticky;top:0;z-index:40;background:rgba(251,244,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:.55em;font-family:var(--display);font-weight:700;font-size:1.35rem;text-decoration:none}
 .logo svg{width:34px;height:34px}
+.logo img{height:46px;width:auto;mix-blend-mode:multiply}
+footer .logo img{height:54px}
 .links{display:flex;gap:26px;align-items:center}
 .links a{text-decoration:none;font-weight:500;font-size:.96rem}
 .links a:hover{color:var(--guava-deep)}
@@ -47,7 +49,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,244,234,.9);backdrop
 .hero{padding:56px 0 30px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(2.7rem,7vw,5.4rem)}
-.hero h1 em{font-style:italic;color:var(--guava-deep);font-weight:500}
+.hero h1 em{font-style:italic;color:var(--hot);font-weight:600}
 .hero p{font-size:1.16rem;max-width:33em;color:var(--plum-soft);margin:22px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .heropic{position:relative}
@@ -71,11 +73,11 @@ section{padding:84px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:24px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(58,31,51,.45)}
-.pic{aspect-ratio:1;background:linear-gradient(135deg,var(--sage-pale),#F7DCE3);position:relative;display:grid;place-items:center;font-family:var(--display);font-size:3.2rem}
+.pic{aspect-ratio:1;background:linear-gradient(135deg,var(--sage-pale),#F8E5F0);position:relative;display:grid;place-items:center;font-family:var(--display);font-size:3.2rem}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tags{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
 .tag{background:var(--paper);border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:.3em .7em;text-transform:uppercase}
-.tag.k{background:var(--sage);color:#fff}
+.tag.k{background:var(--sage);color:var(--plum)}
 .info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h3{font-size:1.32rem}
 .info p{margin:0;font-size:.93rem;color:var(--plum-soft);flex:1}
@@ -87,9 +89,9 @@ section{padding:84px 0}
 .add{padding:.62em 1.1em;font-size:.92rem}
 
 /* delivery */
-.delivery{background:var(--sage-pale)}
+.delivery{background:#fff}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.step{background:var(--paper);border-radius:var(--radius);padding:26px}
+.step{background:var(--sage-pale);border-radius:var(--radius);padding:26px}
 .step b{font-family:var(--display);font-size:2.4rem;color:var(--guava-deep);display:block;line-height:1}
 .step h3{font-size:1.3rem;margin:10px 0 6px}
 .step p{margin:0;color:var(--plum-soft);font-size:.96rem}
@@ -125,7 +127,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--guava);border-co
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:10px 0 0;color:var(--plum-soft)}
 
-footer{background:var(--paper);border-top:1px solid var(--line);padding:46px 0;font-size:.95rem}
+footer{background:#fff;border-top:1px solid var(--line);padding:46px 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
 footer a{text-decoration:none;font-weight:500}
 footer a:hover{color:var(--guava-deep)}
@@ -213,6 +215,89 @@ aside.on{transform:none}
   footer{padding:14px 0 0;margin-top:18px;background:none;font-size:10pt}
   a{text-decoration:none}
 }
+
+/* her flyer world: sticker seal, fine pink grid with dots, sparkles, icing drips, dashed cards */
+.stamp{left:-34px;bottom:26px;width:150px;height:150px;background:none;border-radius:0;display:block;transform:rotate(-10deg);filter:drop-shadow(0 10px 18px rgba(36,63,63,.28))}
+.seal{width:100%;height:100%;display:block}
+.hero{position:relative;background-color:var(--cream);background-image:radial-gradient(circle,rgba(224,97,159,.55) 1.6px,transparent 2.2px),linear-gradient(rgba(224,97,159,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(224,97,159,.2) 1px,transparent 1px);background-size:64px 64px;background-position:-32px -32px,0 0,0 0}
+.spark{position:absolute;width:var(--s,30px);height:var(--s,30px);background:var(--c,#FFE9A8);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.6) rotate(20deg);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+.dripwrap{line-height:0;background:var(--to,#fff)}
+.drip{display:block;width:100%;height:clamp(34px,6vw,70px)}
+.step{border:2px dashed var(--butter);background:#fff}
+.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--butter);color:var(--plum);font-family:var(--fun);font-weight:400;font-size:1.4rem;margin-bottom:10px}
+.pic{border-bottom:3px solid var(--butter)}
+@media(max-width:860px){.stamp{left:-8px;bottom:14px;width:112px;height:112px}}
+@media print{.dripwrap,.spark{display:none!important}.step b{width:auto;height:auto;background:none}}
+.pdb{position:relative;width:100%;max-width:560px;justify-self:center}
+.pdb.live{aspect-ratio:1;max-width:620px}
+.pdb.live img{display:none}
+.pdb canvas{position:absolute;inset:-8%;width:116%!important;height:116%!important;cursor:grab}
+.pdbhint{display:none;position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-family:var(--fun);letter-spacing:.08em;color:var(--plum);opacity:.75;pointer-events:none}
+.pdb.live .pdbhint{display:block}
+.c1b{background:var(--cream)}.c1b .wrap{grid-template-columns:.9fr 1.1fr}.c1b .pdb:not(.live) img{border-radius:var(--radius);aspect-ratio:1;max-width:460px}
+@media(max-width:860px){.c1b .wrap{grid-template-columns:1fr}.c1b .pdb{order:2}}
+#showcase.liq .pin::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(transparent,rgba(20,10,4,.6));pointer-events:none;z-index:1}
+#showcase.liq .cap,#showcase.liq .dots,#showcase.liq .showlabel{z-index:2}
+/* ===== epic layer: intro, showcase, story ===== */
+:root{--navh:69px}
+.langbtn{border:1.5px solid var(--plum);background:transparent;color:var(--plum);border-radius:999px;padding:.38em .8em;font:700 .82rem var(--body);letter-spacing:.08em;cursor:pointer}
+.langbtn:hover{background:var(--plum);color:var(--cream)}
+#intro{padding:0;background:var(--cream);color:var(--plum);position:relative}
+#intro .pin{position:relative;height:calc(100svh - var(--navh));min-height:480px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(ellipse 80% 70% at 50% 42%,#fff 0%,#fff 22%,#FBEAF2 52%,#F4D5E4 100%)}
+#intro .pin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 100%,rgba(152,186,186,.28),transparent 70%);pointer-events:none}
+.gl #intro{height:185vh}
+.gl #intro .pin{position:sticky;top:var(--navh)}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:var(--dim,1);touch-action:pan-y}
+.gl #intro canvas{display:block}
+.introtitle{text-align:center;font-family:var(--display);font-weight:600;font-size:clamp(2.8rem,9vw,7rem);line-height:1;margin-top:-12vh}
+.introtitle img{width:min(86vw,820px);mix-blend-mode:multiply;margin:0 auto}
+.gl .introtitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.introcopy{position:absolute;left:0;right:0;bottom:15%;text-align:center;padding:0 24px;z-index:2}
+.gl .introcopy{opacity:0}
+.introcopy .eyebrow{color:var(--guava-deep)}
+.introcopy p{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.25rem,2.8vw,2rem);margin:.5em 0 0}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--guava-deep);display:none;z-index:2}
+.gl .cue{display:block;opacity:0}
+.cue::after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--guava-deep),transparent);margin:8px auto 0;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+#showcase{display:none;padding:0;background:#2a1a12;position:relative}
+.gl #showcase{display:block}
+#showcase .pin{position:sticky;top:var(--navh);height:calc(100svh - var(--navh));overflow:hidden}
+#showcase canvas{position:absolute;inset:0;width:100%;height:100%}
+.showlabel{position:absolute;left:clamp(20px,6vw,90px);top:28px;color:#fff;font-family:var(--fun);font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.cap{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(26px,8vh,90px);max-width:min(540px,84vw);color:#fff;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.cap.in{opacity:1;transform:none}
+.cap .eyebrow{color:var(--butter)}
+.cap h2{font-size:clamp(2.5rem,6.4vw,4.8rem);margin-top:.15em;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.cap p{margin:.55em 0 1.1em;font-size:1.1rem;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.capbuy{display:flex;align-items:center;gap:20px;font-family:var(--display);font-size:1.7rem;font-weight:700}
+.capbuy small{font:500 .82rem var(--body);opacity:.85;margin-left:.3em}
+.dots{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:11px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s}
+.dots i.on{background:var(--butter);transform:scale(1.6)}
+
+#story{padding:0}
+.chapter{min-height:88svh;display:grid;align-items:center;padding:90px 0;position:relative;overflow:hidden}
+.chapter .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1;width:100%}
+.chapter h2{font-size:clamp(2.6rem,7vw,5.4rem)}
+.chapter p{font-size:1.2rem;max-width:30em;margin:1.1em 0 0}
+.chapter .num{position:absolute;right:2vw;top:-2vh;font-family:var(--fun);font-weight:400;font-size:clamp(9rem,30vw,26rem);line-height:1;opacity:.13;pointer-events:none}
+.chapter img{border-radius:999px 999px 22px 22px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:420px;justify-self:center;box-shadow:0 40px 70px -35px rgba(0,0,0,.55)}
+.c1{background:var(--sage)}.c1 .eyebrow{color:var(--plum)}
+.c2{background:#fff}
+.c3{background:var(--plum);color:#fff}.c3 .eyebrow{color:var(--butter)}
+.c3 .btn{margin-top:26px}
+.anim .reveal{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.anim .reveal.d2{transition-delay:.15s}
+.anim .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.chapter{padding:64px 0}.chapter .wrap{grid-template-columns:1fr;gap:34px}.chapter img{max-width:300px}}
+@media(max-aspect-ratio:95/100){.introcopy{bottom:8%}.introcopy p{font-size:1.1rem}.gl .cue{display:none}}
+@media(max-width:520px){:root{--navh:61px}.links{gap:10px}.cap p{font-size:1rem}.capbuy{font-size:1.4rem}}
+@media print{#story0,#intro,#showcase,#story,.langbtn{display:none!important}}
 </style>
 </head>
 <body>
@@ -220,8 +305,7 @@ aside.on{transform:none}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="The Pastry Queen home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E4577A"/><path d="M9 26l-2-12 7 5 6-9 6 9 7-5-2 12z" fill="#FBF4EA"/><rect x="9" y="27.5" width="22" height="3" rx="1.5" fill="#F3C969"/></svg>
-      The Pastry Queen
+      <img src="img/logo.png" alt="Pastry Queen" width="1055" height="285">
     </a>
     <nav class="links">
       <a href="#shop">Shop</a>
@@ -229,13 +313,27 @@ aside.on{transform:none}
       <a href="#wholesale">Wholesale</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
+      <button class="langbtn keep" id="lang" type="button" aria-label="Cambiar a español">ES</button>
       <button class="btn cartbtn keep" id="openCart" type="button">Basket <span class="count" id="count">0</span></button>
     </nav>
   </div>
 </header>
 
 <main id="top">
+<section id="intro" aria-label="The Pastry Queen">
+  <div class="pin">
+    <canvas aria-hidden="true"></canvas>
+    <h1 class="introtitle"><img src="img/logo.png" alt="Pastry Queen" width="1055" height="285"></h1>
+    <div class="introcopy">
+      <div class="eyebrow">Calgary · Gluten-free · Colombian roots</div>
+      <p>Baked from scratch, without the wheat.</p>
+    </div>
+    <div class="cue">Scroll</div>
+  </div>
+</section>
+
 <div class="hero">
+  <i class="spark" style="left:6%;top:12%;--s:34px"></i><i class="spark" style="left:44%;top:8%;--s:20px;--c:#fff;animation-delay:.8s"></i><i class="spark" style="right:5%;top:20%;--s:28px;animation-delay:1.5s"></i><i class="spark" style="left:38%;bottom:26%;--s:24px;--c:#fff;animation-delay:2.1s"></i>
   <div class="wrap">
     <div>
       <div class="eyebrow">Calgary · Baked to order</div>
@@ -248,13 +346,73 @@ aside.on{transform:none}
     </div>
     <div class="heropic">
       <img src="img/hero.jpg" alt="Golden Colombian cheese bread on a wooden board">
-      <div class="stamp"><span>100%<br>gluten-free<small>every bake</small></span></div>
+      <div class="stamp"><svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Pastry Queen seal"><circle cx="100" cy="100" r="97" fill="#fff"/><circle cx="100" cy="100" r="90" fill="none" stroke="#F9B4D5" stroke-width="1.5" stroke-dasharray="1 7" stroke-linecap="round"/><defs><path id="sealT" d="M 30 100 A 70 70 0 0 1 170 100"/><path id="sealB" d="M 22 100 A 78 78 0 0 0 178 100"/></defs><text class="keep" font-family="Chewy,sans-serif" font-size="27" fill="#F28CC0" letter-spacing="7" text-anchor="middle"><textPath href="#sealT" startOffset="50%">PASTRY</textPath></text><text class="keep" font-family="Chewy,sans-serif" font-size="27" fill="#F28CC0" letter-spacing="8" text-anchor="middle"><textPath href="#sealB" startOffset="50%">QUEEN</textPath></text><image href="img/face.png" x="66" y="52" width="68" height="102" style="mix-blend-mode:multiply"/></svg></div>
     </div>
   </div>
   <div class="strip"><div class="wrap">
     <span>Gluten-free kitchen recipes</span><span>Keto-friendly options</span><span>Lactose-free options</span><span id="stripDelivery">Free Calgary delivery over $60</span>
   </div></div>
 </div>
+
+<section id="story0" aria-label="Where it starts" style="padding:0">
+  <div class="chapter c1">
+    <div class="num">1</div>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Chapter one · Colombia</div>
+        <h2>It starts with pan de bono.</h2>
+        <p>In Colombia, pan de bono comes out of the oven warm: a small golden cheese bread made with cassava flour, with no wheat in it at all. That little roll is where The Pastry Queen begins.</p>
+      </div>
+      <div class="pdb" id="pdb"><img src="img/pandebono.jpg" alt="A basket of pan de bono" loading="lazy"><span class="pdbhint">Drag to spin · tap to break it open</span></div>
+    </div>
+  </div>
+  <div class="chapter c1b">
+    <div class="wrap">
+      <div class="pdb" id="ddl3d"><img src="img/hs-ddl.jpg" alt="Dulce de leche brownies stacked, caramel dripping from the middle" loading="lazy"><span class="pdbhint">Drag to spin · tap to break it open</span></div>
+      <div class="reveal">
+        <div class="eyebrow">The one everybody asks for</div>
+        <h2>Then comes the dulce de leche.</h2>
+        <p>A dense cocoa brownie with a thick ribbon of dulce de leche through the middle. Break one open and it does exactly what you hope it will.</p>
+        <p><button class="btn pink" data-add="ddl">Add a box · $20</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase" aria-label="Signature bakes">
+  <div class="pin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="showlabel">The signatures</div>
+    <div class="cap"></div>
+    <div class="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="chapter c2">
+    <div class="num">2</div>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Chapter two · The kitchen</div>
+        <h2>Then the flour changed.</h2>
+        <p>Diana loved pastry, and gluten didn't love her back. So she rebuilt her favourites one by one, with almond and cassava in place of wheat and natural sweeteners in place of sugar. Brownies, tiramisu, muffins. Nothing that tastes like a compromise.</p>
+      </div>
+      <img class="reveal d2" src="img/brownie-berries.jpg" alt="Brownies with fresh berries" loading="lazy">
+    </div>
+  </div>
+  <div class="chapter c3">
+    <div class="num">3</div>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Chapter three · Calgary</div>
+        <h2>Now it's baked in Calgary.</h2>
+        <p>Small batches, made to order, sold at markets and delivered across the city. Guava, lulo and passion fruit, right next to the classics.</p>
+        <a class="btn pink" href="#shop">Shop the bakes</a>
+      </div>
+      <img class="reveal d2" src="img/market.jpg" alt="The Pastry Queen stall at a Calgary market" loading="lazy">
+    </div>
+  </div>
+</section>
 
 <section id="shop">
   <div class="wrap">
@@ -267,6 +425,7 @@ aside.on{transform:none}
   </div>
 </section>
 
+<div class="dripwrap" style="--to:#fff" aria-hidden="true"><svg class="drip" viewBox="0 0 1200 70" preserveAspectRatio="none"><path fill="#F4D5E4" d="M0 0H1200V14C1170 14 1168 46 1146 46S1124 16 1096 16 1068 62 1040 62 1016 18 984 18 958 34 936 34 914 14 880 14 852 54 826 54 802 16 768 16 742 40 720 40 698 14 660 14 634 66 606 66 584 18 548 18 524 36 502 36 478 14 440 14 414 58 388 58 366 16 330 16 306 44 282 44 258 14 222 14 196 62 170 62 148 18 112 18 88 38 64 38 34 14 0 14Z"/></svg></div>
 <section class="delivery" id="delivery">
   <div class="wrap">
     <div class="head">
@@ -316,9 +475,10 @@ aside.on{transform:none}
   </div>
 </section>
 
+<div class="dripwrap" style="--to:#F4D5E4" aria-hidden="true"><svg class="drip" viewBox="0 0 1200 70" preserveAspectRatio="none"><path fill="#243F3F" d="M0 0H1200V14C1170 14 1168 46 1146 46S1124 16 1096 16 1068 62 1040 62 1016 18 984 18 958 34 936 34 914 14 880 14 852 54 826 54 802 16 768 16 742 40 720 40 698 14 660 14 634 66 606 66 584 18 548 18 524 36 502 36 478 14 440 14 414 58 388 58 366 16 330 16 306 44 282 44 258 14 222 14 196 62 170 62 148 18 112 18 88 38 64 38 34 14 0 14Z"/></svg></div>
 <section class="about" id="about">
   <div class="wrap">
-    <img src="img/baker.jpg" alt="Diana, founder of The Pastry Queen, at work in the kitchen">
+    <img src="img/hs-diana.jpg" alt="Diana, founder of The Pastry Queen" style="aspect-ratio:1;object-position:70% 30%">
     <div>
       <div class="eyebrow">The baker</div>
       <h2>Colombian heart, Calgary kitchen</h2>
@@ -347,7 +507,7 @@ aside.on{transform:none}
 
 <footer>
   <div class="wrap">
-    <div><div class="logo" style="margin-bottom:8px">The Pastry Queen</div>Gluten-free · Keto-friendly · Lactose-free<br>Calgary, Alberta</div>
+    <div><div class="logo" style="margin-bottom:8px"><img src="img/logo.png" alt="Pastry Queen" width="1055" height="285"></div>Gluten-free · Keto-friendly · Lactose-free<br>Calgary, Alberta</div>
     <div><b>Order &amp; enquiries</b><br><a id="mailLink" href="#"></a><br><a id="telLink" href="#"></a></div>
     <div><b>Follow</b><br><a href="https://www.instagram.com/pastryqueenyyc/" target="_blank" rel="noopener">Instagram @pastryqueenyyc</a></div>
   </div>
@@ -368,34 +528,40 @@ const SHOP = {
   deliveryMin: 60,                     // free Calgary delivery at or above this subtotal (CAD)
 };
 const PRODUCTS = [
-  {id:"pandebono", name:"Pan de Bono", unit:"Pack of 6", price:15, img:"pandebono.jpg", tags:["Gluten-free"], cat:"Savoury",
+  {id:"pandebono", name:"Pan de Bono", unit:"Pack of 6", price:15, img:"hs-pandebono.jpg", big:"hero.jpg", tags:["Gluten-free"], cat:"Savoury",
    desc:"Colombian cheese bread. Crisp shell, soft cheesy middle. Classic or guava-filled.",
    ing:"Cassava flour, corn flour, cheese, butter, eggs, sugar, baking powder, salt"},
-  {id:"ddl", name:"Dulce de Leche Brownie", unit:"Box of 4", price:20, img:"ddl-brownie.jpg", tags:["Gluten-free"], cat:"Brownies",
+  {id:"ddl", name:"Dulce de Leche Brownie", unit:"Box of 4", price:20, img:"hs-ddl.jpg", tags:["Gluten-free"], cat:"Brownies",
    desc:"Dense cocoa brownie with a ribbon of caramel through the middle.",
    ing:"Almond flour, cocoa, erythritol & monk fruit, coconut milk, coconut oil, eggs, dulce de leche, vanilla, baking powder, salt"},
-  {id:"keto", name:"Keto Brownie", unit:"Box of 4", price:24, img:"keto-brownie.jpg", tags:["Gluten-free","Keto"], cat:"Brownies",
+  {id:"keto", name:"Keto Brownie", unit:"Box of 4", price:24, img:"hs-keto.jpg", tags:["Gluten-free","Keto"], cat:"Brownies",
    desc:"All the fudge, none of the sugar. The one the gym crowd keeps reordering.",
    ing:"Almond flour, eggs, erythritol, organic cocoa, coconut milk, coconut oil, vanilla"},
-  {id:"lemon", name:"Lemon Brownie", unit:"Box of 4", price:24.99, img:"lemon.jpg", tags:["Gluten-free","Keto"], cat:"Brownies",
+  {id:"lemon", name:"Lemon Brownie", unit:"Box of 4", price:24.99, img:"hs-lemon.jpg", tags:["Gluten-free","Keto"], cat:"Brownies",
    desc:"Bright, soft and zesty with a tangy glaze. Sunshine in a square.",
    ing:"Almond flour, erythritol & monk fruit, lemon, coconut oil, lactose-free sour cream, eggs, vanilla, baking soda, salt"},
-  {id:"muffins", name:"Muffins", unit:"Pack of 3", price:16, img:"muffins.jpg", tags:["Gluten-free","Keto"], cat:"Breakfast",
+  {id:"muffins", name:"Muffins", unit:"Pack of 3", price:16, img:"hs-muffins.jpg", tags:["Gluten-free","Keto"], cat:"Breakfast",
    desc:"Tall almond-flour muffins with cinnamon and walnuts.",
    ing:"Almond flour, eggs, erythritol & monk fruit, coconut oil, vanilla, cinnamon, walnuts"},
-  {id:"waffles", name:"Waffles", unit:"6 pieces", price:15, emoji:"🧇", tags:["Gluten-free","Keto"], cat:"Breakfast",
+  {id:"waffles", name:"Waffles", unit:"6 pieces", price:15, img:"hs-waffles.jpg", tags:["Gluten-free","Keto"], cat:"Breakfast",
    desc:"Freezer-friendly low-carb waffles. Toast and go.",
    ing:"Almond flour, eggs, vanilla, low-carb sweetener, salt"},
-  {id:"cookies", name:"Assorted Cookies", unit:"Bag", price:10, img:"cookies.jpg", tags:["Gluten-free"], cat:"Cookies",
+  {id:"cookies", name:"Assorted Cookies", unit:"Bag", price:10, img:"hs-cookies.jpg", tags:["Gluten-free"], cat:"Cookies",
    desc:"Soft peanut butter cookies with crackled tops.",
    ing:"Peanut butter, sugar, eggs, vanilla"},
-  {id:"ginger", name:"Ginger Cookies", unit:"Box of 3", price:10, emoji:"🍪", tags:["Gluten-free"], cat:"Cookies",
+  {id:"ginger", name:"Ginger Cookies", unit:"Box of 3", price:10, img:"hs-ginger.jpg", tags:["Gluten-free"], cat:"Cookies",
    desc:"Chewy, warmly spiced, with a little snap at the edge.",
    ing:"Gluten-free flour, butter, eggs, molasses, ginger, cinnamon, nutmeg, vanilla, baking soda, salt"},
-  {id:"madeleines", name:"Madeleines", unit:"Bag", price:7, emoji:"🐚", tags:["Gluten-free"], cat:"Cookies",
+  {id:"madeleines", name:"Madeleines", unit:"Bag", price:7, img:"hs-madeleines.jpg", tags:["Gluten-free"], cat:"Cookies",
    desc:"Little shell cakes with honey and citrus zest.",
    ing:"Gluten-free flour, butter, eggs, brown sugar, honey, sugar, citrus zest, vanilla, baking powder, salt"},
-  {id:"tiramisu", name:"Tiramisu", unit:"Tray of 9", price:48, img:"tiramisu.jpg", tags:["Gluten-free","Keto"], cat:"Cakes",
+  {id:"xmas", name:"Christmas Sugar Cookies", unit:"Bag of 3", price:10, img:"hs-xmas.jpg", tags:["Gluten-free"], cat:"Cookies",
+   desc:"Hand-decorated vanilla sugar cookies for the season. Bags of 3 or boxes of 12.",
+   ing:"Gluten-free flour, butter, eggs, vanilla, baking powder, salt, sugar, milk"},
+  {id:"truffles", name:"Lemon Truffles", unit:"Box of 5", price:15, img:"hs-truffles.jpg", tags:["Lactose-free"], cat:"Cookies",
+   desc:"Creamy white chocolate and fresh lemon zest, rolled by hand and made lactose-free.",
+   ing:"Lactose-free cream cheese, plant butter, lemon zest, white chocolate"},
+  {id:"tiramisu", name:"Tiramisu", unit:"Tray of 9", price:48, img:"hs-tiramisu.jpg", tags:["Gluten-free","Keto"], cat:"Cakes",
    desc:"Coffee-soaked almond ladyfingers under mascarpone cream. A tray for the table.",
    ing:"Almond flour ladyfingers, mascarpone, coffee, erythritol, cocoa, rum extract, vanilla"},
   {id:"passion", name:"Passion Fruit Cake", unit:"Made to order", price:null, img:"passionfruit.jpg", tags:["Gluten-free"], cat:"Cakes",
@@ -403,6 +569,86 @@ const PRODUCTS = [
   {id:"lulo", name:"Lulo Cheesecake", unit:"Made to order", price:null, img:"cheesecake.jpg", tags:["Gluten-free","Lactose-free"], cat:"Cakes",
    desc:"A Colombian citrus-like fruit on a no-sugar cheesecake. Hard to find anywhere else in the city.", ing:"Ask us for the full list"},
 ];
+
+/* ---- Español ---- */
+const ES = {
+  "Shop":"Tienda","Delivery":"Entregas","Wholesale":"Mayoristas","About":"Nosotros","FAQ":"Preguntas","Basket":"Canasta",
+  "Calgary · Gluten-free · Colombian roots":"Calgary · Sin gluten · Raíces colombianas",
+  "Baked from scratch, without the wheat.":"Hecho desde cero, sin trigo.","Scroll":"Desliza",
+  "Calgary · Baked to order":"Calgary · Horneado por encargo",
+  "Treats that love you":"Antojos que te quieren","back.":"de vuelta.",
+  "Gluten-free, keto-friendly and lactose-free baking with Colombian roots. Made in small batches in Calgary, for people who want dessert without the trade-offs.":"Repostería sin gluten, keto y sin lactosa con raíces colombianas. Hecha en tandas pequeñas en Calgary, para quienes quieren postre sin sacrificar nada.",
+  "Shop the bakes":"Ver la tienda","Wholesale enquiries":"Ventas al por mayor",
+  "gluten-free":"sin gluten","every bake":"siempre",
+  "Gluten-free kitchen recipes":"Recetas sin gluten","Keto-friendly options":"Opciones keto","Lactose-free options":"Opciones sin lactosa",
+  "The signatures":"Los favoritos",
+  "Drag to spin · tap to break it open":"Arrastra para girar · toca para abrirlo",
+  "The one everybody asks for":"El que todos piden","Then comes the dulce de leche.":"Luego llega el arequipe.","A dense cocoa brownie with a thick ribbon of dulce de leche through the middle. Break one open and it does exactly what you hope it will.":"Un brownie denso de cacao con una cinta gruesa de arequipe por la mitad. Ábrelo y hace justo lo que esperas.","Add a box · $20":"Agregar una caja · $20",
+  "Chapter one · Colombia":"Capítulo uno · Colombia","It starts with pan de bono.":"Todo empieza con el pan de bono.",
+  "In Colombia, pan de bono comes out of the oven warm: a small golden cheese bread made with cassava flour, with no wheat in it at all. That little roll is where The Pastry Queen begins.":"En Colombia, el pan de bono sale del horno calientico: un pan de queso dorado hecho con almidón de yuca, sin nada de trigo. Con ese pancito empieza The Pastry Queen.",
+  "Chapter two · The kitchen":"Capítulo dos · La cocina","Then the flour changed.":"Después cambió la harina.",
+  "Diana loved pastry, and gluten didn't love her back. So she rebuilt her favourites one by one, with almond and cassava in place of wheat and natural sweeteners in place of sugar. Brownies, tiramisu, muffins. Nothing that tastes like a compromise.":"A Diana le encantaba la repostería, pero el gluten no la quería a ella. Así que rehízo sus favoritos uno por uno, con almendra y yuca en lugar de trigo y endulzantes naturales en lugar de azúcar. Brownies, tiramisú, muffins. Nada que sepa a sacrificio.",
+  "Chapter three · Calgary":"Capítulo tres · Calgary","Now it's baked in Calgary.":"Ahora se hornea en Calgary.",
+  "Small batches, made to order, sold at markets and delivered across the city. Guava, lulo and passion fruit, right next to the classics.":"Tandas pequeñas, hechas por encargo, en mercados y con entrega en toda la ciudad. Guayaba, lulo y maracuyá, al lado de los clásicos.",
+  "The shop":"La tienda","Fresh from the oven":"Recién salido del horno",
+  "Everything is baked for your order. Add what you like to the basket, then choose pickup or Calgary delivery.":"Todo se hornea para tu pedido. Agrega lo que quieras a la canasta y elige recoger o entrega en Calgary.",
+  "Getting it to you":"Cómo te llega","Pickup & Calgary delivery":"Recogida y entrega en Calgary",
+  "Big order for the office, a party or the freezer? We bring it to your door anywhere in Calgary.":"¿Un pedido grande para la oficina, una fiesta o el congelador? Te lo llevamos a la puerta en cualquier parte de Calgary.",
+  "Fill your basket":"Llena tu canasta","Mix and match boxes. There's no minimum for pickup.":"Combina las cajas como quieras. No hay mínimo para recoger.",
+  "Orders over the minimum get free delivery within Calgary city limits. Smaller orders are pickup or market collection.":"Los pedidos que superan el mínimo tienen entrega gratis dentro de Calgary. Los pedidos más pequeños se recogen o se entregan en el mercado.",
+  "Baked fresh":"Horneado fresco","Please give us two days' notice. We confirm your day and time by email or text before we bake.":"Avísanos con dos días de anticipación. Confirmamos el día y la hora por correo o mensaje antes de hornear.",
+  "Pay on confirmation":"Pagas al confirmar","No payment is taken on this site. We send an e-transfer request once your order is confirmed.":"Este sitio no cobra nada. Enviamos una solicitud de e-transfer cuando tu pedido esté confirmado.",
+  "Wholesale & retail supply":"Mayoristas y tiendas","Stock The Pastry Queen on your shelves":"Lleva The Pastry Queen a tus estantes",
+  "We supply supermarkets, independent grocers, health-food stores, cafés and gyms across Calgary with packaged gluten-free and keto baking your customers will come back for.":"Surtimos supermercados, tiendas independientes, tiendas naturistas, cafés y gimnasios en Calgary con repostería empacada sin gluten y keto que tus clientes van a volver a pedir.",
+  "Wholesale pricing on case quantities, with standing weekly or fortnightly orders":"Precios al por mayor por caja, con pedidos fijos semanales o quincenales",
+  "Retail-ready packaging with ingredient and allergen labelling":"Empaque listo para la venta, con ingredientes y alérgenos en la etiqueta",
+  "Scheduled delivery to your store or receiving dock":"Entrega programada en tu tienda o bodega",
+  "Sampling days and in-store demos to launch the line":"Días de degustación en tienda para lanzar la línea",
+  "Catering trays for offices, weddings and events":"Bandejas para oficinas, bodas y eventos",
+  "Request a wholesale sheet":"Pide la lista de precios","Your name":"Tu nombre","Business":"Negocio","Email":"Correo","Phone":"Teléfono",
+  "Type of business":"Tipo de negocio","Supermarket / grocer":"Supermercado / tienda","Health-food store":"Tienda naturista","Café / restaurant":"Café / restaurante","Gym / studio":"Gimnasio / estudio","Catering / events":"Catering / eventos","Other":"Otro",
+  "What are you looking for?":"¿Qué estás buscando?","Products, volumes, how often":"Productos, cantidades, frecuencia",
+  "Send enquiry":"Enviar consulta","Opens an email to us with your details filled in.":"Abre un correo para nosotros con tus datos ya escritos.",
+  "The baker":"La repostera","Colombian heart, Calgary kitchen":"Corazón colombiano, cocina en Calgary",
+  "The Pastry Queen is Diana Garcia. She started baking this way because she loved pastry and gluten didn't love her. So she rebuilt her favourites from the flour up: almond and cassava in place of wheat, natural sweeteners in place of sugar, and nothing that tastes like a compromise.":"The Pastry Queen es Diana García. Empezó a hornear así porque amaba la repostería y el gluten no la quería a ella. Así que rehízo sus favoritos desde la harina: almendra y yuca en lugar de trigo, endulzantes naturales en lugar de azúcar, y nada que sepa a sacrificio.",
+  "You'll find her at farmers' markets and festivals around the city, usually with a tray of warm pan de bono, the Colombian cheese bread that started it all.":"La encuentras en mercados y festivales de la ciudad, casi siempre con una bandeja de pan de bono calientico, el pan de queso colombiano con el que empezó todo.",
+  "Good to know":"Para tener en cuenta","Questions, answered":"Preguntas y respuestas",
+  "Is everything gluten-free?":"¿Todo es sin gluten?","Yes. Every recipe is made without gluten. Keto-friendly and lactose-free bakes are labelled on each product.":"Sí. Todas las recetas se hacen sin gluten. Los productos keto y sin lactosa están marcados en cada uno.",
+  "Where do you deliver?":"¿Dónde entregan?",
+  "How far ahead should I order?":"¿Con cuánta anticipación debo pedir?","Two days for the regular menu. For events, custom cakes and large trays, a week or more is best.":"Dos días para el menú regular. Para eventos, tortas personalizadas y bandejas grandes, lo mejor es una semana o más.",
+  "Do you cater for allergies?":"¿Manejan alergias?","Tell us what you need in the order notes and we'll confirm what's possible before baking. Many recipes use almond flour, eggs and dairy.":"Cuéntanos lo que necesitas en las notas del pedido y confirmamos qué es posible antes de hornear. Muchas recetas llevan harina de almendra, huevos y lácteos.",
+  "Can my store carry your products?":"¿Mi tienda puede vender sus productos?","We'd love that. Use the wholesale form above and we'll send pricing and case sizes.":"Nos encantaría. Usa el formulario de mayoristas de arriba y te enviamos precios y tamaños de caja.",
+  "Gluten-free · Keto-friendly · Lactose-free":"Sin gluten · Keto · Sin lactosa","Order & enquiries":"Pedidos y consultas","Follow":"Síguenos","Your basket":"Tu canasta",
+  /* shop */
+  "All":"Todo","Savoury":"Salado","Breakfast":"Desayuno","Cookies":"Galletas","Cakes":"Tortas",
+  "Gluten-free":"Sin gluten","Lactose-free":"Sin lactosa","Ingredients":"Ingredientes","By request":"Por encargo","Ask":"Preguntar","Add":"Agregar",
+  "Pack of 6":"Paquete de 6","Box of 4":"Caja de 4","Pack of 3":"Paquete de 3","6 pieces":"6 unidades","Bag":"Bolsa","Box of 3":"Caja de 3","Tray of 9":"Bandeja de 9","Made to order":"Hecho por encargo",
+  "Colombian cheese bread. Crisp shell, soft cheesy middle. Classic or guava-filled.":"Pan de queso colombiano. Crocante por fuera, suave y quesudo por dentro. Clásico o relleno de guayaba.",
+  "Dense cocoa brownie with a ribbon of caramel through the middle.":"Brownie denso de cacao con una cinta de arequipe por la mitad.",
+  "All the fudge, none of the sugar. The one the gym crowd keeps reordering.":"Todo el chocolate, nada de azúcar. El que la gente del gimnasio vuelve a pedir.",
+  "Bright, soft and zesty with a tangy glaze. Sunshine in a square.":"Fresco, suave y cítrico, con un glaseado ácido. Puro sol en un cuadrito.",
+  "Tall almond-flour muffins with cinnamon and walnuts.":"Muffins altos de harina de almendra con canela y nueces.",
+  "Freezer-friendly low-carb waffles. Toast and go.":"Waffles bajos en carbohidratos que se pueden congelar. Tostar y listo.",
+  "Soft peanut butter cookies with crackled tops.":"Galletas suaves de mantequilla de maní, con la superficie craquelada.",
+  "Chewy, warmly spiced, with a little snap at the edge.":"Masticables, con especias cálidas y un borde crocante.",
+  "Little shell cakes with honey and citrus zest.":"Pastelitos en forma de concha con miel y ralladura de cítricos.",
+  "Coffee-soaked almond ladyfingers under mascarpone cream. A tray for the table.":"Bizcochos de almendra bañados en café bajo crema de mascarpone. Una bandeja para compartir.",
+  "Tender cake under a glossy passion fruit glaze.":"Torta suave bajo un glaseado brillante de maracuyá.",
+  "A Colombian citrus-like fruit on a no-sugar cheesecake. Hard to find anywhere else in the city.":"Lulo, una fruta colombiana de sabor cítrico, sobre un cheesecake sin azúcar. Difícil de encontrar en otro lugar de la ciudad.",
+  "Bag of 3":"Bolsa de 3","Box of 5":"Caja de 5",
+  "Hand-decorated vanilla sugar cookies for the season. Bags of 3 or boxes of 12.":"Galletas de vainilla decoradas a mano para la temporada. Bolsas de 3 o cajas de 12.",
+  "Creamy white chocolate and fresh lemon zest, rolled by hand and made lactose-free.":"Chocolate blanco cremoso y ralladura de limón fresca, hechas a mano y sin lactosa.",
+  /* basket */
+  "Added to basket":"Agregado a la canasta","Your basket is empty.":"Tu canasta está vacía.","Start with the pan de bono.":"Empieza por el pan de bono.",
+  "Subtotal":"Subtotal","How would you like it?":"¿Cómo lo quieres?","Pickup":"Recoger","Name":"Nombre",
+  "Delivery address (Calgary)":"Dirección de entrega (Calgary)","Leave blank for pickup":"Déjalo en blanco si recoges","Preferred date":"Fecha preferida","Notes or allergies":"Notas o alergias",
+  "Send order request":"Enviar pedido","This opens an email with your order filled in. We confirm the day and send payment details. Nothing is charged here.":"Esto abre un correo con tu pedido ya escrito. Confirmamos el día y enviamos los datos de pago. Aquí no se cobra nada.",
+  "Please add a delivery address":"Agrega una dirección de entrega","✓ You qualify for free Calgary delivery.":"✓ Tienes entrega gratis en Calgary.",
+};
+let lang = "en";
+try { lang = localStorage.getItem("pq-lang") || "en"; } catch (e) {}
+const t = s => (lang === "es" && ES[s]) || s;
+window.PQ = { PRODUCTS, t, desc: p => t(p.desc), unit: p => t(p.unit) };
 
 const $ = s => document.querySelector(s);
 const money = n => "$" + n.toFixed(2);
@@ -412,20 +658,20 @@ let filter = "All";
 
 function renderFilters(){
   const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
-  $("#filters").innerHTML = cats.map(c => `<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#filters").innerHTML = cats.map(c => `<button class="chip ${c===filter?"on":""}" data-c="${c}">${t(c)}</button>`).join("");
 }
 function renderGrid(){
   $("#grid").innerHTML = PRODUCTS.filter(p => filter==="All" || p.cat===filter).map(p => `
     <article class="card">
       <div class="pic">${p.img ? `<img src="img/${p.img}" alt="${p.name}" loading="lazy">` : (p.emoji||"")}
-        <div class="tags">${p.tags.map(t => `<span class="tag ${t==="Keto"?"k":""}">${t}</span>`).join("")}</div></div>
+        <div class="tags">${p.tags.map(g => `<span class="tag ${g==="Keto"?"k":""}">${t(g)}</span>`).join("")}</div></div>
       <div class="info">
-        <h3>${p.name}</h3><p>${p.desc}</p>
-        <details><summary>Ingredients</summary>${p.ing}</details>
+        <h3>${p.name}</h3><p>${t(p.desc)}</p>
+        <details><summary>${t("Ingredients")}</summary>${p.ing}</details>
         <div class="buy">
-          <div class="price">${p.price==null ? "By request" : money(p.price)}<small>${p.unit}</small></div>
-          ${p.price==null ? `<a class="btn ghost add" href="mailto:${SHOP.email}?subject=${encodeURIComponent(p.name+" enquiry")}">Ask</a>`
-                          : `<button class="btn add" data-add="${p.id}">Add</button>`}
+          <div class="price">${p.price==null ? t("By request") : money(p.price)}<small>${t(p.unit)}</small></div>
+          ${p.price==null ? `<a class="btn ghost add" href="mailto:${SHOP.email}?subject=${encodeURIComponent(p.name+" enquiry")}">${t("Ask")}</a>`
+                          : `<button class="btn add" data-add="${p.id}">${t("Add")}</button>`}
         </div>
       </div>
     </article>`).join("");
@@ -435,24 +681,24 @@ function save(){ localStorage.setItem("pq-cart", JSON.stringify(cart)); renderCa
 function renderCart(){
   const items = Object.entries(cart).filter(([id,q]) => q>0 && PRODUCTS.find(p=>p.id===id));
   $("#count").textContent = items.reduce((s,[,q]) => s+q, 0);
-  if(!items.length){ $("#cartBody").innerHTML = `<p class="empty">Your basket is empty.<br>Start with the pan de bono.</p>`; return; }
+  if(!items.length){ $("#cartBody").innerHTML = `<p class="empty">${t("Your basket is empty.")}<br>${t("Start with the pan de bono.")}</p>`; return; }
   const sub = subtotal(), left = SHOP.deliveryMin - sub, ok = left <= 0;
   $("#cartBody").innerHTML = items.map(([id,q]) => { const p = PRODUCTS.find(x=>x.id===id); return `
-    <div class="row"><div><b>${p.name}</b><br><small>${p.unit} · ${money(p.price)}</small></div>
+    <div class="row"><div><b>${p.name}</b><br><small>${t(p.unit)} · ${money(p.price)}</small></div>
       <div style="text-align:right">${money(p.price*q)}<br><span class="qty"><button data-dec="${id}">–</button>${q}<button data-inc="${id}">+</button></span></div></div>`; }).join("") + `
-    <div class="meter">${ok ? "✓ You qualify for free Calgary delivery." : `Add <b>${money(left)}</b> more for free Calgary delivery.`}
+    <div class="meter">${ok ? t("✓ You qualify for free Calgary delivery.") : (lang==="es" ? `Agrega <b>${money(left)}</b> más para entrega gratis en Calgary.` : `Add <b>${money(left)}</b> more for free Calgary delivery.`)}
       <div class="bar"><i style="width:${Math.min(100, sub/SHOP.deliveryMin*100)}%"></i></div></div>
-    <div class="tot"><span>Subtotal</span><span>${money(sub)}</span></div>
+    <div class="tot"><span>${t("Subtotal")}</span><span>${money(sub)}</span></div>
     <form id="orderForm" style="display:grid;gap:12px">
-      <label>How would you like it?
-        <select name="method"><option value="Pickup">Pickup</option><option value="Delivery" ${ok?"":"disabled"}>Calgary delivery${ok?" (free)":` (orders ${money(SHOP.deliveryMin)}+)`}</option></select></label>
-      <div class="two"><label>Name<input name="name" required></label><label>Phone<input name="phone" type="tel" required></label></div>
-      <label>Email<input name="email" type="email" required></label>
-      <label>Delivery address (Calgary)<input name="address" placeholder="Leave blank for pickup"></label>
-      <label>Preferred date<input name="date" type="date"></label>
-      <label>Notes or allergies<textarea name="notes" rows="2"></textarea></label>
-      <button class="btn pink" type="submit">Send order request</button>
-      <p class="note">This opens an email with your order filled in. We confirm the day and send payment details. Nothing is charged here.</p>
+      <label>${t("How would you like it?")}
+        <select name="method"><option value="Pickup">${t("Pickup")}</option><option value="Delivery" ${ok?"":"disabled"}>${lang==="es"?"Entrega en Calgary":"Calgary delivery"}${ok?(lang==="es"?" (gratis)":" (free)"):(lang==="es"?` (pedidos de ${money(SHOP.deliveryMin)} o más)`:` (orders ${money(SHOP.deliveryMin)}+)`)}</option></select></label>
+      <div class="two"><label>${t("Name")}<input name="name" required></label><label>${t("Phone")}<input name="phone" type="tel" required></label></div>
+      <label>${t("Email")}<input name="email" type="email" required></label>
+      <label>${t("Delivery address (Calgary)")}<input name="address" placeholder="${t("Leave blank for pickup")}"></label>
+      <label>${t("Preferred date")}<input name="date" type="date"></label>
+      <label>${t("Notes or allergies")}<textarea name="notes" rows="2"></textarea></label>
+      <button class="btn pink" type="submit">${t("Send order request")}</button>
+      <p class="note">${t("This opens an email with your order filled in. We confirm the day and send payment details. Nothing is charged here.")}</p>
     </form>`;
 }
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
@@ -460,17 +706,17 @@ function openCart(on){ $("#cart").classList.toggle("on",on); $("#scrim").classLi
 function mail(subject, body){ location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }
 
 document.addEventListener("click", e => {
-  const t = e.target;
-  if(t.dataset.c){ filter=t.dataset.c; renderFilters(); renderGrid(); }
-  if(t.dataset.add){ cart[t.dataset.add]=(cart[t.dataset.add]||0)+1; save(); toast("Added to basket"); }
-  if(t.dataset.inc){ cart[t.dataset.inc]++; save(); }
-  if(t.dataset.dec){ if(--cart[t.dataset.dec]<=0) delete cart[t.dataset.dec]; save(); }
+  const el = e.target.closest("[data-c],[data-add],[data-inc],[data-dec]"); if(!el) return;
+  if(el.dataset.c){ filter=el.dataset.c; renderFilters(); renderGrid(); }
+  if(el.dataset.add){ cart[el.dataset.add]=(cart[el.dataset.add]||0)+1; save(); toast(t("Added to basket")); }
+  if(el.dataset.inc){ cart[el.dataset.inc]++; save(); }
+  if(el.dataset.dec){ if(--cart[el.dataset.dec]<=0) delete cart[el.dataset.dec]; save(); }
 });
 document.addEventListener("submit", e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   if(e.target.id==="orderForm"){
-    if(f.method==="Delivery" && !f.address.trim()){ toast("Please add a delivery address"); return; }
+    if(f.method==="Delivery" && !f.address.trim()){ toast(t("Please add a delivery address")); return; }
     const lines = Object.entries(cart).map(([id,q]) => { const p=PRODUCTS.find(x=>x.id===id); return `${q} x ${p.name} (${p.unit}) - ${money(p.price*q)}`; });
     mail(`Order request from ${f.name}`, `ORDER\n${lines.join("\n")}\n\nSubtotal: ${money(subtotal())}\nMethod: ${f.method}\nAddress: ${f.address||"-"}\nPreferred date: ${f.date||"-"}\n\nName: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}\nNotes: ${f.notes||"-"}`);
   }
@@ -483,10 +729,39 @@ $("#closeCart").onclick = $("#scrim").onclick = () => openCart(false);
 
 $("#mailLink").textContent = SHOP.email; $("#mailLink").href = "mailto:"+SHOP.email;
 $("#telLink").textContent = SHOP.phone; $("#telLink").href = "tel:+1"+SHOP.phone.replace(/\D/g,"");
-$("#stripDelivery").textContent = `Free Calgary delivery over $${SHOP.deliveryMin}`;
-$("#deliveryRule").textContent = `Spend $${SHOP.deliveryMin}, we deliver`;
-$("#faqDelivery").textContent = `Anywhere within Calgary city limits, free on orders over $${SHOP.deliveryMin}. Under that, choose pickup or collect from us at a market.`;
-renderFilters(); renderGrid(); renderCart();
+function dyn(){
+  const m = SHOP.deliveryMin, es = lang === "es";
+  $("#stripDelivery").textContent = es ? `Entrega gratis en Calgary desde $${m}` : `Free Calgary delivery over $${m}`;
+  $("#deliveryRule").textContent = es ? `Desde $${m}, te lo llevamos` : `Spend $${m}, we deliver`;
+  $("#faqDelivery").textContent = es ? `En cualquier lugar dentro de Calgary, gratis en pedidos de más de $${m}. Por debajo de eso, puedes recoger tu pedido o buscarnos en un mercado.`
+    : `Anywhere within Calgary city limits, free on orders over $${m}. Under that, choose pickup or collect from us at a market.`;
+}
+const I18N = [];
+(function collect(){
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const k = n.nodeValue.trim().replace(/\s+/g, " ");
+    if (k && ES[k] && !n.parentElement.closest("script,style,#grid,#cartBody,#filters,.cap,#stripDelivery,#deliveryRule,#faqDelivery"))
+      I18N.push([n, ES[k], n.nodeValue]);
+  }
+})();
+function setLang(l){
+  lang = l; try { localStorage.setItem("pq-lang", l); } catch (e) {}
+  document.documentElement.lang = l;
+  I18N.forEach(([n, es, orig]) => { n.nodeValue = l === "es" ? orig.match(/^\s*/)[0] + es + orig.match(/\s*$/)[0] : orig; });
+  document.querySelectorAll("#wsForm [placeholder]").forEach(el => { el.dataset.ph = el.dataset.ph || el.placeholder; el.placeholder = t(el.dataset.ph); });
+  $("#lang").textContent = l === "es" ? "EN" : "ES";
+  $("#lang").setAttribute("aria-label", l === "es" ? "Switch to English" : "Cambiar a español");
+  dyn(); renderFilters(); renderGrid(); renderCart();
+  dispatchEvent(new Event("pq-lang"));
+}
+$("#lang").onclick = () => setLang(lang === "es" ? "en" : "es");
+setLang(lang);
+
+document.documentElement.classList.add("anim");
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
+<script type="module" src="epic.js?v=10"></script>
 </body>
 </html>

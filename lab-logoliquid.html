@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid logo lab — The Pastry Queen</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #F4D5E4; }
+  #pin { position: fixed; inset: 0; overflow: hidden;
+         background: radial-gradient(ellipse 80% 70% at 50% 42%, #fff 0%, #fff 22%, #FBEAF2 52%, #F4D5E4 100%); }
+  #pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+  #copy { position: absolute; left: 0; right: 0; bottom: 15%; text-align: center; font: italic 400 clamp(1.25rem, 2.8vw, 2rem) Georgia, serif; color: #4a2340; pointer-events: none; padding: 0 24px; }
+  #err { position: fixed; left: 8px; top: 8px; z-index: 9; color: #b00020; font: 12px/1.3 monospace; white-space: pre-wrap; max-width: 90vw; }
+</style>
+</head>
+<body>
+<div id="pin"><canvas></canvas><div id="copy">Baked from scratch, without the wheat.</div></div>
+<div id="err"></div>
+<script type="module">
+  // ?w=&h= fixed stage size (e.g. 390x800 phone)   ?gui (tuning panel with JSON copy/paste)   ?scroll=0..1   ?t=seconds (advance simulated time, then freeze)   ?mx=&my= (0..1: a pointer sweeps
+  // through that point just before the freeze)   ?n=particle count   ?text=0 hides the sample copy
+  const err = document.getElementById("err");
+  const show = m => { err.textContent += m + "\n"; };
+  addEventListener("error", e => show("ERROR: " + e.message));
+  addEventListener("unhandledrejection", e => show("REJECTION: " + (e.reason && e.reason.message || e.reason)));
+  const q = new URLSearchParams(location.search);
+  const num = k => (q.has(k) ? parseFloat(q.get(k)) : null);
+  if (q.get("text") === "0") document.getElementById("copy").hidden = true;
+  if (q.has("w")) { const pin = document.getElementById("pin"); pin.style.inset = "0 auto auto 0"; pin.style.width = q.get("w") + "px"; pin.style.height = (q.get("h") || 800) + "px"; document.body.style.background = "#888"; }
+  try {
+    const { mountLogoLiquid } = await import("./logoliquid.js");
+    const logo = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("logo failed to load")); im.src = "img/logo.png"; });
+    const t = num("t"), mx = num("mx"), my = num("my"), frozen = t != null || mx != null;
+    const api = mountLogoLiquid(document.querySelector("#pin canvas"), logo, { autoplay: !frozen, count: num("n") || undefined });
+    window.api = api;
+    if (q.has("gui")) { const { attachGui } = await import("./logoliquid.js"); await attachGui(api); if (q.get("gui") === "open") document.querySelectorAll(".lil-gui.closed").forEach((el, i) => { if (i < 1) el.classList.remove("closed"); }); }
+    api.setScroll(num("scroll") || 0);
+    addEventListener("resize", () => api.resize());
+    if (frozen) {
+      api.advance(t == null ? 5 : t);
+      if (mx != null) {
+        const y = my == null ? 0.45 : my, steps = 22;
+        for (let i = 0; i <= steps; i++) { const f = i / steps; api.pointer(mx - 0.2 + f * 0.2, y + 0.05 - f * 0.05); api.advance(1 / 60); }
+      }
+      api.render();
+    }
+  } catch (e) { show("FAILED: " + (e && e.message || e)); }
+</script>
+</body>
+</html>

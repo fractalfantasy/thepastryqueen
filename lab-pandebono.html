@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pan de bono 3D lab</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #F4D5E4; font-family: system-ui, sans-serif; color: #3b5c5c; }
+  #stage { position: fixed; inset: 0; }
+  #ui { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+        background: rgba(255,255,255,.8); padding: 10px 18px; border-radius: 999px; box-shadow: 0 4px 18px rgba(120,60,90,.15); }
+  #ui input { width: min(52vw, 360px); accent-color: #98BABA; }
+  #ui output { width: 3ch; font-variant-numeric: tabular-nums; }
+  #err { position: fixed; top: 10px; left: 10px; color: #a00; font: 12px monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ui"><span>open</span><input id="r" type="range" min="0" max="1" step="0.001" value="0"><output id="o">0</output></div>
+<div id="err"></div>
+<script type="module">
+  window.addEventListener("error", (e) => { document.getElementById("err").textContent += e.message + "\n"; });
+  import { mountPanDeBono } from "./pandebono3d.js";
+  const q = new URLSearchParams(location.search);
+  const has = (k) => q.has(k);
+  const open = has("open") ? Math.min(1, Math.max(0, parseFloat(q.get("open")))) : 0;
+  const opts = { open };
+  if (has("rot")) { opts.rotation = parseFloat(q.get("rot")) * Math.PI / 180; opts.autoRotate = false; }
+  if (has("pitch")) opts.pitch = parseFloat(q.get("pitch")) * Math.PI / 180;
+  if (has("bg")) document.body.style.background = q.get("bg") === "white" ? "#fff" : "#F4D5E4";
+  if (has("noui")) document.getElementById("ui").style.display = "none";
+  const pdb = mountPanDeBono(document.getElementById("stage"), opts);
+  const r = document.getElementById("r"), o = document.getElementById("o");
+  r.value = open; o.textContent = open.toFixed(2);
+  r.addEventListener("input", () => { pdb.setOpen(+r.value); o.textContent = (+r.value).toFixed(2); });
+  // keep the slider in step with click-to-open
+  (function sync() { if (document.activeElement !== r) { const v = pdb.getOpen(); r.value = Math.min(1, Math.max(0, v)); o.textContent = (+r.value).toFixed(2); } requestAnimationFrame(sync); })();
+  window.pdb = pdb;
+</script>
+</body>
+</html>
